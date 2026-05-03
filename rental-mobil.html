@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveGo — Rental Mobil Premium</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F2EC;
+      --dark: #1A1A1A;
+      --accent: #E8401C;
+      --accent2: #FF6B35;
+      --card: #FFFFFF;
+      --muted: #7A7570;
+      --border: #E0DDD6;
+      --surface: #EDEBE4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(245,242,236,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      position: fixed; width: 100%; top: 0; z-index: 999;
+      transition: box-shadow 0.3s;
+    }
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--dark) !important;
+      letter-spacing: 2px;
+    }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+      padding: 0.5rem 1rem !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--dark) !important; }
+    .btn-book {
+      background: var(--accent);
+      color: #fff !important;
+      border-radius: 6px;
+      padding: 0.5rem 1.4rem !important;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+    }
+    .btn-book:hover { background: #c73516; transform: translateY(-1px); }
+    .navbar-toggler { border: 1px solid var(--border); background: transparent; }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px);
+    }
+    .hero-stripe {
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--accent);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      opacity: 0.08;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,64,28,0.15);
+      border: 1px solid rgba(232,64,28,0.3);
+      color: var(--accent2);
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+    .btn-hero {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.3s;
+      letter-spacing: 0.3px;
+    }
+    .btn-hero:hover { background: #c73516; color: #fff; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(232,64,28,0.4); }
+    .btn-hero-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 1rem 2.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.3s;
+    }
+    .btn-hero-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; transform: translateY(-2px); }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat .num span { color: var(--accent); }
+    .hero-stat .desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+    /* Hero Car Visual */
+    .hero-car-side {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      height: 100%;
+    }
+    .car-emoji-big {
+      font-size: clamp(6rem, 12vw, 10rem);
+      filter: drop-shadow(0 30px 60px rgba(232,64,28,0.4));
+      animation: carFloat 4s ease-in-out infinite;
+    }
+    @keyframes carFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+    .car-glow {
+      position: absolute;
+      width: 280px; height: 100px;
+      background: radial-gradient(ellipse, rgba(232,64,28,0.35) 0%, transparent 70%);
+      bottom: 10%; left: 50%; transform: translateX(-50%);
+      filter: blur(20px);
+    }
+    .car-badge {
+      position: absolute;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      animation: badgeFloat 3s ease-in-out infinite;
+    }
+    .car-badge.left { top: 20%; left: 0; animation-delay: 0.5s; }
+    .car-badge.right { bottom: 25%; right: 0; animation-delay: 1s; }
+    .car-badge i { color: var(--accent); }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── BOOKING FORM ── */
+    .booking-section {
+      background: var(--bg);
+      padding: 0;
+      position: relative;
+      z-index: 10;
+    }
+    .booking-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      margin-top: -60px;
+      position: relative;
+    }
+    .booking-card .form-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .booking-card .form-control,
+    .booking-card .form-select {
+      background: var(--surface) !important;
+      border: 1.5px solid var(--border) !important;
+      border-radius: 8px !important;
+      color: var(--dark) !important;
+      padding: 0.75rem 1rem !important;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .booking-card .form-control:focus,
+    .booking-card .form-select:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(232,64,28,0.1) !important;
+    }
+    .btn-search {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      width: 100%;
+      transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-search:hover { background: #c73516; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(232,64,28,0.35); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 0; }
+    .sec-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .sec-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.0;
+      margin-bottom: 1rem;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* ── KENAPA KAMI ── */
+    #kenapa { background: var(--surface); }
+    .why-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: 100%;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    .why-icon {
+      width: 54px; height: 54px;
+      background: rgba(232,64,28,0.08);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .why-card h5 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 0.6rem; }
+    .why-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+
+    /* ── ARMADA ── */
+    .car-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.35s;
+    }
+    .car-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+    .car-img-wrap {
+      background: var(--surface);
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .car-cat {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .car-fav {
+      position: absolute; top: 12px; right: 14px;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.9rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .car-fav:hover { color: var(--accent); transform: scale(1.1); }
+    .car-body { padding: 1.5rem; }
+    .car-brand { font-size: 0.75rem; color: var(--muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .car-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 0.75rem; }
+    .car-specs {
+      display: flex; gap: 1rem; margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-item { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--muted); }
+    .spec-item i { font-size: 0.85rem; color: var(--accent); }
+    .car-footer { display: flex; align-items: center; justify-content: space-between; }
+    .car-price .amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+    .car-price .per { font-size: 0.75rem; color: var(--muted); }
+    .btn-rent {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn-rent:hover { background: var(--accent); color: #fff; }
+
+    /* ── PROMO ── */
+    #promo { background: var(--dark); position: relative; overflow: hidden; }
+    #promo::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,64,28,0.15) 0%, transparent 70%);
+      top: -200px; right: -200px;
+    }
+    .promo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    #promo .sec-title { color: #fff; }
+    #promo .sec-sub { color: rgba(255,255,255,0.5); }
+    .promo-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .promo-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(232,64,28,0.3); transform: translateY(-4px); }
+    .promo-discount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .promo-card h5 { color: #fff; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .promo-card p { color: rgba(255,255,255,0.45); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.6; }
+    .promo-code {
+      background: rgba(232,64,28,0.15);
+      border: 1px dashed rgba(232,64,28,0.4);
+      color: var(--accent2);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      display: inline-block;
+    }
+    .countdown {
+      display: flex; gap: 1rem;
+      margin-top: 2rem;
+    }
+    .count-box {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      min-width: 70px;
+    }
+    .count-box .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .count-box .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── CARA KERJA ── */
+    #cara { background: var(--surface); }
+    .step-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: 100%;
+      position: relative;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .step-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: var(--border);
+      line-height: 1;
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+    .step-icon {
+      width: 64px; height: 64px;
+      background: rgba(232,64,28,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin: 0 auto 1.25rem;
+    }
+    .step-card h5 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 0.6rem; }
+    .step-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+
+    /* ── TESTIMONI ── */
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      height: 100%;
+      transition: all 0.3s;
+    }
+    .testi-card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+    .stars { color: #F59E0B; font-size: 0.88rem; margin-bottom: 1rem; }
+    .testi-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-av {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .av-r { background: rgba(232,64,28,0.12); color: var(--accent); }
+    .av-g { background: rgba(34,197,94,0.12); color: #16a34a; }
+    .av-b { background: rgba(59,130,246,0.12); color: #2563eb; }
+    .testi-name { font-weight: 700; font-size: 0.92rem; }
+    .testi-pos { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    #faq { background: var(--surface); }
+    .accordion-item {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 10px !important;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .accordion-button {
+      background: var(--card) !important;
+      color: var(--dark) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 1.1rem 1.5rem !important;
+      box-shadow: none !important;
+    }
+    .accordion-button:not(.collapsed) {
+      color: var(--accent) !important;
+    }
+    .accordion-button::after {
+      filter: none;
+    }
+    .accordion-button:not(.collapsed)::after {
+      filter: hue-rotate(0deg) saturate(5) brightness(0.7);
+    }
+    .accordion-body {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      padding: 0 1.5rem 1.25rem;
+      background: var(--card);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--accent);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '🚗';
+      font-size: 18rem;
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.08;
+    }
+    .cta-banner h2 { color: #fff; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+    .cta-banner p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 2rem; }
+    .btn-cta-white {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.25s;
+    }
+    .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); color: var(--accent); }
+    .btn-cta-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 0.9rem 2.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.25s;
+    }
+    .btn-cta-outline:hover { border-color: #fff; color: #fff; transform: translateY(-2px); }
+
+    /* ── KONTAK ── */
+    .kontak-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .kontak-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .kontak-item:last-child { border-bottom: none; }
+    .kontak-icon {
+      width: 42px; height: 42px;
+      background: rgba(232,64,28,0.08);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .kontak-item h6 { font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+    .kontak-item p { font-size: 0.95rem; font-weight: 600; margin: 0; }
+    .form-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .form-control, .form-select {
+      background: var(--surface) !important;
+      border: 1.5px solid var(--border) !important;
+      border-radius: 8px !important;
+      color: var(--dark) !important;
+      padding: 0.75rem 1rem !important;
+      font-size: 0.9rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(232,64,28,0.1) !important;
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: #c73516; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 0 2rem;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+    .footer-brand span { color: var(--accent); }
+    footer .desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.5rem; color: rgba(255,255,255,0.4); }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-right: 8px; font-size: 0.88rem;
+    }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem; margin-top: 2.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+
+    .scroll-offset { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Drive<span>Go</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#armada">Armada</a></li>
+        <li class="nav-item"><a class="nav-link" href="#promo">Promo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cara">Cara Sewa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimoni">Testimoni</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-2"><a class="nav-link btn-book" href="#kontak">Pesan Sekarang</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-pattern"></div>
+  <div class="hero-stripe"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-tag">🚗 Rental Mobil Premium</div>
+        <h1>SEWA<br>MOBIL<br><span class="accent">MUDAH</span></h1>
+        <p class="hero-sub">Nikmati perjalanan nyaman dengan armada mobil premium kami. Harga terjangkau, layanan 24 jam, dan pengemudi berpengalaman siap melayani Anda.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#booking" class="btn-hero">Pesan Sekarang <i class="bi bi-arrow-right"></i></a>
+          <a href="#armada" class="btn-hero-outline"><i class="bi bi-car-front"></i> Lihat Armada</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">500<span>+</span></div>
+            <div class="desc">Armada Tersedia</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">10<span>K+</span></div>
+            <div class="desc">Pelanggan Puas</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">24<span>/7</span></div>
+            <div class="desc">Siap Melayani</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-car-side">
+          <div class="car-badge left"><i class="bi bi-shield-check-fill"></i> Asuransi Termasuk</div>
+          <div class="car-emoji-big">🚙</div>
+          <div class="car-glow"></div>
+          <div class="car-badge right"><i class="bi bi-star-fill" style="color:#FFD700"></i> Rating 4.9/5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<div class="booking-section" id="booking">
+  <div class="container">
+    <div class="booking-card">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Lokasi Pickup</label>
+          <select class="form-select">
+            <option value="" disabled selected>Pilih Kota</option>
+            <option>Jakarta</option>
+            <option>Bandung</option>
+            <option>Surabaya</option>
+            <option>Yogyakarta</option>
+            <option>Bali</option>
+            <option>Medan</option>
+          </select>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Tanggal Mulai</label>
+          <input type="date" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Tanggal Selesai</label>
+          <input type="date" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <button class="btn-search" onclick="alert('Mencari armada tersedia...')">
+            <i class="bi bi-search"></i> Cari Mobil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KENAPA KAMI -->
+<section id="kenapa" class="scroll-offset">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-5">
+        <span class="sec-tag">Keunggulan Kami</span>
+        <h2 class="sec-title">Kenapa Pilih DriveGo?</h2>
+      </div>
+      <div class="col-lg-6 offset-lg-1 d-flex align-items-end">
+        <p class="sec-sub">Kami berkomitmen memberikan pengalaman sewa mobil terbaik dengan layanan profesional dan armada berkualitas premium.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-car-front-fill"></i></div>
+          <h5>Armada Premium</h5>
+          <p>500+ unit kendaraan dari berbagai merek ternama, terawat dan selalu dalam kondisi prima.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-currency-dollar"></i></div>
+          <h5>Harga Transparan</h5>
+          <p>Tanpa biaya tersembunyi. Semua sudah termasuk asuransi, BBM, dan pengemudi jika diperlukan.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-headset"></i></div>
+          <h5>Layanan 24/7</h5>
+          <p>Tim customer service kami siap membantu Anda kapanpun, termasuk malam hari dan hari libur.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>Antar-Jemput</h5>
+          <p>Layanan antar-jemput ke lokasi Anda: hotel, bandara, stasiun, atau alamat mana pun.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARMADA -->
+<section id="armada" class="scroll-offset">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+      <div>
+        <span class="sec-tag">Armada Kami</span>
+        <h2 class="sec-title">Pilihan Kendaraan</h2>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-sm" style="background:var(--accent);color:#fff;border-radius:6px;font-weight:600;font-size:0.82rem;" onclick="filterCars('all')">Semua</button>
+        <button class="btn btn-sm" style="background:var(--surface);color:var(--dark);border-radius:6px;font-weight:600;font-size:0.82rem;border:1px solid var(--border);" onclick="filterCars('mpv')">MPV</button>
+        <button class="btn btn-sm" style="background:var(--surface);color:var(--dark);border-radius:6px;font-weight:600;font-size:0.82rem;border:1px solid var(--border);" onclick="filterCars('suv')">SUV</button>
+        <button class="btn btn-sm" style="background:var(--surface);color:var(--dark);border-radius:6px;font-weight:600;font-size:0.82rem;border:1px solid var(--border);" onclick="filterCars('sedan')">Sedan</button>
+      </div>
+    </div>
+    <div class="row g-4" id="car-grid">
+      <!-- Toyota Avanza -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="mpv">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <span class="car-cat">MPV</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🚗
+          </div>
+          <div class="car-body">
+            <div class="car-brand">Toyota</div>
+            <div class="car-name">Avanza 1.3 G</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 7 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Bensin</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Manual</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 300K</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Honda CR-V -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="suv">
+        <div class="car-card">
+          <div class="car-img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+            <span class="car-cat">SUV</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🚙
+          </div>
+          <div class="car-body">
+            <div class="car-brand">Honda</div>
+            <div class="car-name">CR-V Turbo</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 5 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Bensin</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Matic</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 550K</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Toyota Camry -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="sedan">
+        <div class="car-card">
+          <div class="car-img-wrap" style="background:linear-gradient(135deg,#0f2027,#2c5364);">
+            <span class="car-cat">Sedan</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🚘
+          </div>
+          <div class="car-body">
+            <div class="car-brand">Toyota</div>
+            <div class="car-name">Camry 2.5 V</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 5 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Bensin</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Matic</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 800K</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Fortuner -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="suv">
+        <div class="car-card">
+          <div class="car-img-wrap" style="background:linear-gradient(135deg,#1a0533,#2d1b69);">
+            <span class="car-cat">SUV</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🛻
+          </div>
+          <div class="car-body">
+            <div class="car-brand">Toyota</div>
+            <div class="car-name">Fortuner VRZ</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 7 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Diesel</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Matic</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 700K</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Innova Reborn -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="mpv">
+        <div class="car-card">
+          <div class="car-img-wrap" style="background:linear-gradient(135deg,#134e4a,#0d9488);">
+            <span class="car-cat">MPV</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🚐
+          </div>
+          <div class="car-body">
+            <div class="car-brand">Toyota</div>
+            <div class="car-name">Innova Reborn</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 7 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Diesel</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Matic</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 500K</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- BMW Series 5 -->
+      <div class="col-md-6 col-lg-4 car-item" data-cat="sedan">
+        <div class="car-card">
+          <div class="car-img-wrap" style="background:linear-gradient(135deg,#1c1917,#44403c);">
+            <span class="car-cat">Sedan</span>
+            <div class="car-fav"><i class="bi bi-heart"></i></div>
+            🏎️
+          </div>
+          <div class="car-body">
+            <div class="car-brand">BMW</div>
+            <div class="car-name">520i M Sport</div>
+            <div class="car-specs">
+              <div class="spec-item"><i class="bi bi-people-fill"></i> 5 Kursi</div>
+              <div class="spec-item"><i class="bi bi-fuel-pump-fill"></i> Bensin</div>
+              <div class="spec-item"><i class="bi bi-gear-fill"></i> Matic</div>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                <div class="amount">Rp 1.2JT</div>
+                <div class="per">/ hari</div>
+              </div>
+              <a href="#kontak" class="btn-rent"><i class="bi bi-calendar-check"></i> Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section id="promo" class="scroll-offset">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6">
+        <div class="promo-badge">Penawaran Terbatas</div>
+        <h2 class="sec-title">Promo Spesial Bulan Ini</h2>
+        <p class="sec-sub">Jangan lewatkan penawaran eksklusif kami. Hemat lebih banyak untuk perjalanan Anda bersama keluarga atau rekan bisnis.</p>
+        <div class="countdown mt-4">
+          <div class="count-box"><div class="num" id="days">02</div><div class="lbl">Hari</div></div>
+          <div class="count-box"><div class="num" id="hours">14</div><div class="lbl">Jam</div></div>
+          <div class="count-box"><div class="num" id="mins">35</div><div class="lbl">Menit</div></div>
+          <div class="count-box"><div class="num" id="secs">00</div><div class="lbl">Detik</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="promo-card">
+          <div class="promo-discount">25%</div>
+          <h5>Promo Weekend</h5>
+          <p>Sewa Sabtu–Minggu dan hemat 25% untuk semua tipe MPV dan SUV.</p>
+          <div class="promo-code">WEEKEND25</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="promo-card">
+          <div class="promo-discount">30%</div>
+          <h5>Sewa 3 Hari</h5>
+          <p>Hemat 30% untuk penyewaan minimal 3 hari. Berlaku semua jenis kendaraan.</p>
+          <div class="promo-code">HEMAT3HARI</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="promo-card">
+          <div class="promo-discount">FREE</div>
+          <h5>Driver Gratis</h5>
+          <p>Pengemudi GRATIS untuk sewa minimal 2 hari di wilayah Jabodetabek.</p>
+          <div class="promo-code">DRIVER2DAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara" class="scroll-offset">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-tag">Cara Sewa</span>
+      <h2 class="sec-title">4 Langkah Mudah</h2>
+      <p class="sec-sub mx-auto">Proses sewa mobil di DriveGo sangat mudah dan cepat, selesai dalam hitungan menit.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="bi bi-search"></i></div>
+          <h5>Pilih Kendaraan</h5>
+          <p>Cari dan pilih kendaraan sesuai kebutuhan dan anggaran Anda dari katalog kami.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="bi bi-calendar2-check"></i></div>
+          <h5>Isi Formulir</h5>
+          <p>Lengkapi data diri, tanggal sewa, dan lokasi pickup atau antar-jemput.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="bi bi-credit-card-fill"></i></div>
+          <h5>Bayar & Konfirmasi</h5>
+          <p>Lakukan pembayaran melalui transfer bank, e-wallet, atau kartu kredit.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="bi bi-car-front-fill"></i></div>
+          <h5>Kendaraan Tiba</h5>
+          <p>Kendaraan diantar ke lokasi Anda tepat waktu. Selamat menikmati perjalanan!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="scroll-offset">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-tag">Testimoni</span>
+      <h2 class="sec-title">Kata Pelanggan Kami</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Pelayanannya luar biasa! Mobil datang tepat waktu dan sangat bersih. Pengemudinya juga ramah dan profesional. Pasti akan sewa lagi!"</p>
+          <div class="testi-author">
+            <div class="testi-av av-r">BW</div>
+            <div>
+              <div class="testi-name">Budi Wicaksono</div>
+              <div class="testi-pos">Pengusaha, Jakarta</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Sewa Fortuner untuk family trip ke Yogya. Prosesnya mudah banget, tinggal pesan online dan mobil langsung siap. Harganya juga reasonable!"</p>
+          <div class="testi-author">
+            <div class="testi-av av-g">MR</div>
+            <div>
+              <div class="testi-name">Maya Rahayu</div>
+              <div class="testi-pos">Ibu Rumah Tangga, Bandung</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Sudah 3 kali sewa di DriveGo untuk keperluan bisnis. Selalu memuaskan! CS responsif dan prosedur klaimnya juga mudah."</p>
+          <div class="testi-author">
+            <div class="testi-av av-b">AP</div>
+            <div>
+              <div class="testi-name">Andi Prasetyo</div>
+              <div class="testi-pos">Manager, Surabaya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="scroll-offset">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="sec-tag">FAQ</span>
+        <h2 class="sec-title">Pertanyaan Umum</h2>
+        <p class="sec-sub">Tidak menemukan jawaban yang dicari? Hubungi kami langsung dan kami siap membantu.</p>
+        <a href="#kontak" class="btn-hero mt-4" style="display:inline-flex;">Hubungi Kami <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-7">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Dokumen apa saja yang dibutuhkan untuk menyewa?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">KTP asli, SIM A yang masih berlaku, dan deposit sesuai jenis kendaraan. Untuk tamu asing: paspor + SIM internasional.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Apakah harga sudah termasuk BBM?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Untuk sewa dengan pengemudi, BBM sudah termasuk dalam paket. Untuk sewa lepas kunci, BBM ditanggung oleh penyewa.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Berapa minimal lama sewa mobil?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Minimal sewa adalah 12 jam (half day) untuk wilayah dalam kota. Untuk luar kota minimal 1 hari (24 jam).</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Bagaimana kebijakan pembatalan?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Pembatalan lebih dari 24 jam sebelum jadwal: refund 100%. Kurang dari 24 jam: refund 50%. Tanpa konfirmasi: tidak ada refund.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                Apakah ada layanan antar-jemput bandara?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Ya! Kami menyediakan layanan antar-jemput bandara di seluruh kota operasional kami. Tersedia 24 jam setiap hari.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <h2>Siap Berangkat? Pesan Sekarang!</h2>
+        <p>Dapatkan penawaran terbaik untuk perjalanan bisnis atau liburan Anda. Ribuan pilihan kendaraan siap melayani Anda.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#kontak" class="btn-cta-white"><i class="bi bi-telephone-fill"></i> Hubungi Kami</a>
+          <a href="https://wa.me/6281234567890" class="btn-cta-outline"><i class="bi bi-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAK -->
+<section id="kontak" class="scroll-offset">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-tag">Kontak & Pemesanan</span>
+      <h2 class="sec-title">Hubungi Kami</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="kontak-card mb-4">
+          <div class="kontak-item">
+            <div class="kontak-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h6>Kantor Pusat</h6>
+              <p>Jl. Gatot Subroto No. 45, Jakarta Selatan</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h6>Telepon</h6>
+              <p>+62 21 555-8888</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon"><i class="bi bi-whatsapp"></i></div>
+            <div>
+              <h6>WhatsApp</h6>
+              <p>+62 812-3456-7890</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h6>Email</h6>
+              <p>booking@drivego.id</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6>Jam Operasional</h6>
+              <p>Setiap Hari: 06.00 – 22.00 WIB</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="kontak-card">
+          <h5 class="mb-4" style="font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:1px;">Form Pemesanan</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" class="form-control" placeholder="Nama Anda" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">No. WhatsApp</label>
+              <input type="tel" class="form-control" placeholder="+62 8xx xxxx xxxx" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Kota Tujuan</label>
+              <select class="form-select">
+                <option disabled selected>Pilih Kota</option>
+                <option>Jakarta</option>
+                <option>Bandung</option>
+                <option>Surabaya</option>
+                <option>Yogyakarta</option>
+                <option>Bali</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Jenis Kendaraan</label>
+              <select class="form-select">
+                <option disabled selected>Pilih Kendaraan</option>
+                <option>MPV (Avanza, Innova)</option>
+                <option>SUV (Fortuner, CR-V)</option>
+                <option>Sedan (Camry, BMW)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tanggal Mulai</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tanggal Selesai</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Catatan Tambahan</label>
+              <textarea class="form-control" rows="3" placeholder="Kebutuhan khusus, lokasi pickup, dll..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-submit" id="submitBtn">
+                <i class="bi bi-send-fill"></i> Kirim Pemesanan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Drive<span>Go</span></div>
+        <p class="desc">Platform sewa mobil terpercaya di Indonesia dengan 500+ armada premium dan layanan 24/7 untuk kenyamanan perjalanan Anda.</p>
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Armada</div>
+        <ul class="footer-links">
+          <li><a href="#">MPV</a></li>
+          <li><a href="#">SUV</a></li>
+          <li><a href="#">Sedan</a></li>
+          <li><a href="#">Minibus</a></li>
+          <li><a href="#">Premium</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Layanan</div>
+        <ul class="footer-links">
+          <li><a href="#">Sewa Harian</a></li>
+          <li><a href="#">Sewa Bulanan</a></li>
+          <li><a href="#">Antar Bandara</a></li>
+          <li><a href="#">Wisata</a></li>
+          <li><a href="#">Pernikahan</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Kota</div>
+        <ul class="footer-links">
+          <li><a href="#">Jakarta</a></li>
+          <li><a href="#">Bandung</a></li>
+          <li><a href="#">Surabaya</a></li>
+          <li><a href="#">Bali</a></li>
+          <li><a href="#">Yogyakarta</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Perusahaan</div>
+        <ul class="footer-links">
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2024 DriveGo. Semua hak dilindungi.</span>
+      <span>Dibuat dengan ❤️ untuk Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.1)' : 'none';
+  });
+
+  // Car filter
+  function filterCars(cat) {
+    const items = document.querySelectorAll('.car-item');
+    items.forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Heart toggle
+  document.querySelectorAll('.car-fav').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const icon = this.querySelector('i');
+      icon.classList.toggle('bi-heart');
+      icon.classList.toggle('bi-heart-fill');
+      if (icon.classList.contains('bi-heart-fill')) {
+        icon.style.color = '#E8401C';
+      } else {
+        icon.style.color = '';
+      }
+    });
+  });
+
+  // Countdown timer
+  function updateCountdown() {
+    const target = new Date();
+    target.setDate(target.getDate() + 2);
+    target.setHours(14, 35, 0, 0);
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) return;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('secs').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Submit form
+  document.getElementById('submitBtn').addEventListener('click', function() {
+    const orig = this.innerHTML;
+    this.innerHTML = '<i class="bi bi-check-circle-fill"></i> Pemesanan Terkirim!';
+    this.style.background = '#16a34a';
+    setTimeout(() => {
+      this.innerHTML = orig;
+      this.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
